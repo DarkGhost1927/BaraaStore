@@ -1,0 +1,206 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+    
+}
+
+.container {
+    display: flex; /* بيخلي الأبناء يتحطوا جنب بعض */
+    min-height: 100vh; /* بيخلي الـ container ياخد ارتفاع الشاشة بالكامل */
+}
+
+/*Side Bar*/
+
+/*#f3d8c8
+#baa1c7
+#dec8d4 
+#40546a*/
+.side-bar{
+    background-color:#c2a9c6;
+    width: 300px;
+    height: 3800px;
+}
+.header{
+    color: whitesmoke;
+    position: absolute;
+    left: 50px;
+    top: 100px;
+}
+.menu-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: absolute;
+    top: 230px;
+    left: 50px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.menu-bar a{
+    text-decoration: none;
+    color: whitesmoke;
+}
+.menu-bar a:hover{
+    background-color: #756b84;
+    padding:20px ;
+}
+
+/*Main*/
+
+.main-content {
+    flex-grow: 1; /* بتخليه ياخد كل المساحة المتبقية من العرض */
+    background-color: #E6F0F6; /*E6F0F6 -F5F5E6-E6F5E6  */
+    padding: 20px; /* لإضافة مساحة داخلية للمحتوى */
+    overflow-y: auto; /* بيخلي المحتوى الرئيسي بس هو اللي فيه تمرير (scroll) */
+    display: flex;
+    flex-direction: column;
+    padding-top: 100px; /* مسافة من فوق تساوي ارتفاع العنوان */
+    padding-left: 50px;
+}
+
+.cards{
+    display: flex;
+    justify-content:flex-start;
+    flex-wrap: wrap;
+    gap: 50px; 
+}
+.head-main{
+    font-size: 30px;
+    font-weight: bold;
+    color: #000000;
+    /*position: static;  خليه في الـ flow الطبيعي */
+}
+.boys{
+    font-size: 30px;
+    font-weight: bold;
+    color: #000000;
+    padding-top: 85px;
+}
+.card{
+    top: 230px;
+    left: 360px;
+    margin-top:40px;
+    padding-top: 10px;
+}
+.card img{
+  width: 300px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+}
+.card img:hover {
+  transform: scale(1.05);
+}
+.card-info {
+    display: flex;           /* يحطهم جنب بعض */
+    justify-content: space-between; /* يخلي السعر على اليمين والاسم على الشمال */
+    align-items: center;     /* يوسّطهم رأسيًا */
+    padding-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.product-title, .product-price {
+    margin: 0; /* يشيل أي مسافات إضافية */
+}
+
+.facebook{
+    gap: 10px;
+    padding-top: 30px;  
+}
+.facebook a{
+    text-decoration: none;
+    color: #000000;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+}
+.facebook img{
+    width: 30px;
+    height: auto;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+}
+span{
+    margin-left: 15px;
+}
+/*
+.imgs {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.imgs img {
+  width: 200px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.imgs img:hover {
+  transform: scale(1.05);
+}
+*/
+
+
+
+
+/*تليفون وتابلت */
+
+@media (max-width: 768px) { /* لو الشاشة أقل من تابلت */
+    .container {
+        flex-direction: column; /* الشريط الجانبي فوق المحتوى */
+    }
+
+    .side-bar {
+        width: 100%;
+        height: auto;
+        padding: 20px;
+        position: relative;
+    }
+    .header {
+        position: static; /* يخلي العنوان يجي في مكانه الطبيعي */
+        text-align: center; /* يوسّطه */
+        margin-bottom: 20px;
+    }
+
+    .menu-bar {
+        position: static; /* يشيل التمركز الثابت */
+        flex-direction: row; /* يخلي القوائم جنب بعض لو تحب */
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .main-content {
+        padding-top: 20px; /* يبدأ المحتوى تحت السايد بار */
+    }
+
+
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* الصور تصغر وتتوزع */
+    }
+}
+
+@media (max-width: 480px) { /* لو موبايل صغير */
+    .head-main {
+        font-size: 24px; /* صغر العنوان */
+        text-align: center;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: 1fr; /* صورة في الصف الواحد */
+    }
+}
+
+
+
+
